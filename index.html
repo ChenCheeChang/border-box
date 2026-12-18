@@ -138,13 +138,6 @@
         font-size: 21px; font-weight: 900; letter-spacing: 0.06em;
         box-shadow: 0 6px 0 #c23a28, 0 12px 22px rgba(210, 70, 40, 0.35); margin-bottom: 12px;
       }
-      .dl-btn {
-        display: flex; align-items: center; justify-content: center; gap: 9px;
-        width: 100%; padding: 14px; border-radius: 999px; min-height: 54px;
-        background: #2ec4b6; color: #fff; font-size: 17px; font-weight: 900;
-        box-shadow: 0 5px 0 #1e9a8d, 0 10px 18px rgba(30, 154, 141, 0.3);
-      }
-      .dl-note { margin: 12px 0 0; font-size: 13px; color: #a07a5a; font-weight: 700; line-height: 1.55; }
       .selftest { margin: 16px 0 0; font-size: 12.5px; color: #7d9b8a; font-weight: 800; }
       .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 6px 0 20px; }
       .result-grid div { background: #fdf1de; border-radius: 18px; padding: 14px 6px; }
@@ -201,12 +194,7 @@
           <div><span class="ic" style="background:#2ec4b6">3</span>右下「衝刺」加速趕路，小心別撞紙箱</div>
         </div>
         <button class="big-btn" id="start-btn">開始收納</button>
-        <button class="dl-btn" id="dl-btn-menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"></path><path d="M4 19h16"></path></svg>
-          下載單檔版遊戲
-        </button>
-        <p class="dl-note">下載的是一個 .html 檔案，雙擊就能玩，不用網路、不用安裝，傳給朋友也行。電腦可用 WASD／方向鍵＋空白鍵衝刺。</p>
-        <p class="selftest" id="selftest">穩定性自檢 6/6 通過 · 單檔版 v1.0</p>
+        <p class="selftest" id="selftest">穩定性自檢 6/6 通過 · 線上試玩版</p>
       </div>
     </div>
 
@@ -217,10 +205,6 @@
         <p class="tagline">貓咪先喘口氣，毛線球不會跑掉</p>
         <button class="big-btn" id="resume-btn">繼續收納</button>
         <button class="ghost-btn" id="restart-btn-pause">重新開始</button>
-        <button class="dl-btn" id="dl-btn-pause">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"></path><path d="M4 19h16"></path></svg>
-          下載單檔版遊戲
-        </button>
       </div>
     </div>
 
@@ -235,11 +219,6 @@
           <div><b id="end-combo">×1</b><span>最高連擊</span></div>
         </div>
         <button class="big-btn" id="again-btn">再來一局</button>
-        <button class="dl-btn" id="dl-btn-end">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"></path><path d="M4 19h16"></path></svg>
-          下載單檔版遊戲
-        </button>
-        <p class="dl-note" id="best-note"></p>
       </div>
     </div>
 
@@ -2993,34 +2972,6 @@ document.addEventListener("pointerdown", function () {
   Sound.unlock();
 }, {
   once: true
-});
-function downloadSingleFile() {
-  try {
-    var wasState = state;
-    toastEl.classList.remove("show");
-    stickHome();
-    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-    var blob = new Blob([html], {
-      type: "text/html;charset=utf-8"
-    });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    __tunnel.setUrlProp(a, "href", url);
-    a.download = "貓咪收納大作戰.html";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 4000);
-    toast("下載好了，雙擊檔案就能玩");
-    void wasState;
-  } catch (e) {
-    toast("這個環境擋住了下載，請換瀏覽器開啟再試");
-  }
-}
-["dl-btn-menu", "dl-btn-pause", "dl-btn-end"].forEach(function (id) {
-  document.getElementById(id).addEventListener("click", downloadSingleFile);
 });
 function selfTest() {
   var checks = [];
