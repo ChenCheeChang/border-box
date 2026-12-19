@@ -219,6 +219,7 @@
           <div><b id="end-combo">×1</b><span>最高連擊</span></div>
         </div>
         <button class="big-btn" id="again-btn">再來一局</button>
+        <p class="selftest" id="best-note"></p>
       </div>
     </div>
 
@@ -2948,7 +2949,8 @@ function endGame() {
   document.getElementById("end-combo").textContent = "×" + Math.max(1, bestCombo);
   document.getElementById("end-title").textContent = score >= 2600 ? "收納大師就是你！" : score >= 1600 ? "房間煥然一新！" : score >= 800 ? "收納完成！" : "辛苦了，貓咪！";
   document.getElementById("end-sub").textContent = delivered >= 20 ? "毛線球全都乖乖回家了" : delivered >= 12 ? "房間乾淨多了" : "再練一次，手感會更好";
-  document.getElementById("best-note").textContent = "本次開啟的最佳成績：" + sessionBest + " 分";
+  var bestNoteEl = document.getElementById("best-note");
+  if (bestNoteEl) bestNoteEl.textContent = "本次開啟的最佳成績：" + sessionBest + " 分";
   showOverlay("end");
 }
 document.getElementById("start-btn").addEventListener("click", startGame);
